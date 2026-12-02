@@ -1,9 +1,8 @@
 {
-  "name": "Islands Pandracula",
+  "name": "Pandracula",
   "dark": true,
   "author": "Zihan Ma",
-  "editorScheme": "/themes/Dracula.xml",
-  "parentTheme": "Islands Dark",
+  "editorScheme": "/themes/Pandracula.xml",
   "colors": {
     "accentColor": "#ff79c6",
     "secondaryAccentColor": "#bd93f9",
@@ -15,16 +14,20 @@
     "selectionInactiveBackground": "#4e5a82",
     "borderColor": "#282a36",
     "separatorColor": "#5d5e66",
-    "editorBackground": "#282a36",
-    "transparent": "#00000000"
+    "editorBackground": "#282a36"
   },
   "ui": {
     "*": {
       "arc": "7",
       "background": "primaryBackground",
+      "foreground": "primaryForeground",
+      "textForeground": "primaryForeground",
+      "caretForeground": "primaryForeground",
       "selectionForeground": "primaryForeground",
+      "selectionForegroundInactive": "primaryForeground",
       "selectionInactiveForeground": "primaryForeground",
       "selectionBackground": "selectionBackground",
+      "selectionBackgroundInactive": "selectionInactiveBackground",
       "selectionInactiveBackground": "selectionInactiveBackground",
       "inactiveBackground": "primaryBackground",
       "disabledBackground": "primaryBackground",
@@ -37,9 +40,9 @@
     },
     "ActionButton": {
       "hoverBackground": "hoverBackground",
-      "hoverBorderColor": "separatorColor",
-      "pressedBackground": "#4a4d65",
-      "pressedBorderColor": "separatorColor"
+      "hoverBorderColor": "hoverBackground",
+      "pressedBackground": "secondaryBackground",
+      "pressedBorderColor": "secondaryBackground"
     },
     "Bookmark": {
       "iconBackground": "accentColor",
@@ -57,12 +60,12 @@
     },
     "Button": {
       "foreground": "primaryForeground",
-      "startBorderColor": "separatorColor",
-      "endBorderColor": "separatorColor",
+      "startBorderColor": "selectionBackground",
+      "endBorderColor": "selectionBackground",
       "startBackground": "#565b75",
       "endBackground": "#565b75",
       "focusedBorderColor": "secondaryAccentColor",
-      "disabledBorderColor": "separatorColor",
+      "disabledBorderColor": "#565b75",
       "default": {
         "foreground": "primaryForeground",
         "startBackground": "#6272a4",
@@ -114,9 +117,9 @@
       "shortcutForeground": "accentColor"
     },
     "EditorTabs": {
-      "background": "primaryBackground",
+      "background": "secondaryBackground",
       "underlinedTabBackground": "#292b38",
-      "underlinedBorderColor": "secondaryAccentColor",
+      "underlineColor": "secondaryAccentColor",
       "underlineHeight": 2
     },
     "FileColor": {
@@ -213,7 +216,7 @@
     },
     "Popup": {
       "Header": {
-        "activeBackground": "secondaryBackground",
+        "activeBackground": "hoverBackground",
         "inactiveBackground": "secondaryBackground"
       }
     },
@@ -244,13 +247,9 @@
     "SidePanel": {
       "background": "primaryBackground"
     },
-    "StatusBar": {
-      "background": "secondaryBackground",
-      "borderColor": "transparent"
-    },
     "TabbedPane": {
       "tabSelectionHeight": 1,
-      "focusColor": "hoverBackground",
+      "focusColor": "secondaryAccentColor",
       "hoverColor": "hoverBackground",
       "underlineColor": "secondaryAccentColor",
       "contentAreaColor": "hoverBackground"
@@ -274,36 +273,25 @@
       "offForeground": "primaryForeground",
       "buttonColor": "primaryForeground"
     },
-    "Island": {
-      "borderColor": "primaryBackground",
-      "arc": "20",
-      "arc.compact": "16",
-      "borderWidth": "6",
-      "borderWidth.compact": "4"
-    },
     "ToolWindow": {
-      "background": "primaryBackground",
+      "background": "secondaryBackground",
       "Button": {
-        "selectedBackground": "#564775",
+        "selectedBackground": "selectionBackground",
         "hoverBackground": "hoverBackground"
       },
       "Header": {
         "background": "primaryBackground",
-        "inactiveBackground": "primaryBackground"
+        "inactiveBackground": "secondaryBackground"
       },
       "HeaderTab": {
         "underlineColor": "secondaryAccentColor",
         "underlineHeight": 2,
         "underlinedTabBackground": "#292b38",
         "underlinedTabInactiveBackground": "#313341"
-      },
-      "Stripe": {
-        "background": "secondaryBackground",
-        "borderColor": "transparent"
       }
     },
     "Tree": {
-      "background": "primaryBackground",
+      "background": "secondaryBackground",
       "modifiedItemForeground": "accentColor",
       "selectionBackground": "selectionBackground",
       "selectionInactiveBackground": "selectionInactiveBackground",
@@ -338,6 +326,16 @@
         "foreground": "primaryForeground"
       }
     },
+    "MainWindow.Tab": {
+      "background": "primaryBackground",
+      "foreground": "primaryForeground",
+      "selectedBackground": "#484c60",
+      "selectedForeground": "primaryForeground",
+      "selectedInactiveBackground": "secondaryBackground",
+      "hoverBackground": "hoverBackground",
+      "hoverForeground": "primaryForeground",
+      "separatorColor": "separatorColor"
+    },
     "WelcomeScreen": {
       "SidePanel": {
         "background": "secondaryBackground"
@@ -354,21 +352,6 @@
       "Details": {
         "background": "hoverBackground"
       }
-    },
-    "MainToolbar": {
-      "background": "secondaryBackground",
-      "borderColor": "transparent"
-    },
-    "MainWindow": {
-      "background": "secondaryBackground"
-    },
-    "MainWindow.Tab": {
-      "selectedBackground": "#484c60",
-      "selectedForeground": "primaryForeground",
-      "selectedInactiveBackground": "secondaryBackground",
-      "hoverBackground": "hoverBackground",
-      "hoverForeground": "primaryForeground",
-      "separatorColor": "separatorColor"
     }
   },
   "icons": {
@@ -395,7 +378,6 @@
       "Checkbox.Border.Default.Dark": "#bd93f9",
       "Checkbox.Border.Selected.Dark": "#bd93f9",
       "Checkbox.Border.Disabled.Dark": "#6272a4",
-      "Checkbox.Background.Selected": "#6272a4",
       "Checkbox.Background.Default.Dark": "#6272a4",
       "Checkbox.Background.Disabled.Dark": "#414450",
       "Checkbox.Focus.Wide.Dark": "#bd93f9",
@@ -404,4 +386,3 @@
     }
   }
 }
-

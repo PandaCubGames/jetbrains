@@ -173,6 +173,9 @@ jobs:
                 echo "git restore --source=HEAD --staged --worktree -- $KEPT"
               fi
               echo "# Resolve the remaining conflicts. In theme files, keep the fields this fork has changed."
+              echo "# Upstream's Dracula*/IslandsDracula* themes and com/draculatheme/jetbrains sources live under this"
+              echo "# fork's own names (RENAMED_FILES and RENAMED_DIRS in .github/scripts/sync_upstream.py): move anything"
+              echo "# git left at upstream's path onto the fork's file, and delete upstream's copy."
               echo "git add -u"
               echo "git commit --no-edit"
               echo "git push --force origin $BRANCH"

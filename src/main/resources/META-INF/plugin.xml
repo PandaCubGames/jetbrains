@@ -5,15 +5,15 @@
     <depends>com.intellij.modules.lang</depends>
     <idea-version since-build="253"/>
     <extensions defaultExtensionNs="com.intellij">
-        <applicationService serviceImplementation="com.draculatheme.jetbrains.settings.DraculaSettings"/>
-        <postStartupActivity implementation="com.draculatheme.jetbrains.activities.DraculaStartupActivity"/>
+        <applicationService serviceImplementation="pandacub.games.pandracula.settings.DraculaSettings"/>
+        <postStartupActivity implementation="pandacub.games.pandracula.activities.DraculaStartupActivity"/>
         <notificationGroup displayType="STICKY_BALLOON" id="pandracula" isLogByDefault="true"/>
-        <themeProvider id="371dce76-a3c5-4429-91af-41cf86094744" path="/themes/Dracula.theme.json"/>
-        <themeProvider id="ee2824b3-c1d9-44fa-8b64-de6fe5dd8e37" path="/themes/DraculaColorful.theme.json"/>
-        <themeProvider id="f8c76d9a-2c8d-4e4f-a327-d7b5c1ce6d3e" path="/themes/DraculaAlucard.theme.json"/>
-        <themeProvider id="9a1b2c3d-4e5f-6789-abcd-ef0123456789" path="/themes/IslandsDracula.theme.json"/>
-        <themeProvider id="8b2c3d4e-5f67-89ab-cdef-012345678901" path="/themes/IslandsDraculaColorful.theme.json"/>
-        <themeProvider id="7c3d4e5f-6789-abcd-ef01-234567890abc" path="/themes/IslandsDraculaAlucard.theme.json"/>
+        <themeProvider id="4e26bfe6-48ac-4ec6-8534-9dc7e95367f7" path="/themes/Pandracula.theme.json"/>
+        <themeProvider id="5d35b929-dd6c-4b92-86f6-8801a6d00115" path="/themes/PandraculaColorful.theme.json"/>
+        <themeProvider id="a6cf49a2-6da3-4927-ba59-c7ec717b9687" path="/themes/PandraculaAlucub.theme.json"/>
+        <themeProvider id="0e14bde3-025d-45a5-8f9b-343dde4c68c1" path="/themes/IslandsPandracula.theme.json"/>
+        <themeProvider id="6246fd22-e816-4e21-830d-df5e6e6a1a1a" path="/themes/IslandsPandraculaColorful.theme.json"/>
+        <themeProvider id="57c0f552-4185-4806-93cb-387b21bfa80c" path="/themes/IslandsPandraculaAlucub.theme.json"/>
         <bundledKeymap file="PandraculaKeys.xml"/>
         <bundledKeymap file="PandraculaKeys OSX.xml"/>
     </extensions>

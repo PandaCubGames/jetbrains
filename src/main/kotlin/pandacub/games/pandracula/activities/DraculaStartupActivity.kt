@@ -1,8 +1,8 @@
-package com.draculatheme.jetbrains.activities
+package pandacub.games.pandracula.activities
 
-import com.draculatheme.jetbrains.DraculaMeta
-import com.draculatheme.jetbrains.notifications.DraculaNotification
-import com.draculatheme.jetbrains.settings.DraculaSettings
+import pandacub.games.pandracula.DraculaMeta
+import pandacub.games.pandracula.notifications.DraculaNotification
+import pandacub.games.pandracula.settings.DraculaSettings
 import com.intellij.openapi.project.DumbAware
 import com.intellij.openapi.project.Project
 import com.intellij.openapi.startup.ProjectActivity

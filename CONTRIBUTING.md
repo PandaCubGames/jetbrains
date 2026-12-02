@@ -75,15 +75,15 @@ dracula-theme/
 
 ### Color Scheme Files
 
-- `Dracula.xml` - Classic color scheme
-- `DraculaColorful.xml` - Colorful variant
-- `DraculaAlucard.xml` - Alucard variant
+- `Pandracula.xml` - Classic color scheme
+- `PandraculaColorful.xml` - Colorful variant
+- `PandraculaAlucub.xml` - Alucub (light) variant
 
 ### UI Theme Files
 
-- `Dracula.theme.json` - Classic UI theme
-- `DraculaColorful.theme.json` - Colorful UI theme
-- `DraculaAlucard.theme.json` - Alucard UI theme
+- `Pandracula.theme.json` - Classic UI theme
+- `PandraculaColorful.theme.json` - Colorful UI theme
+- `PandraculaAlucub.theme.json` - Alucub (light) UI theme
 
 ### Key Color Properties
 

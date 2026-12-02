@@ -4,6 +4,7 @@ import os
 from pathlib import Path
 import subprocess
 import sys
+import tempfile
 
 THEME_DIR = "src/main/resources/themes/"
 AUTOMATION = (".github/workflows/build.yml", ".github/workflows/sync-upstream.yml",
@@ -15,12 +16,65 @@ AUTOMATION = (".github/workflows/build.yml", ".github/workflows/sync-upstream.ym
 # the fork, not upstream. Upstream edits to these files are
 # dropped: port anything wanted from them by hand.
 FORK_OWNED = ("AGENTS.md", "CHANGELOG.md", "CLAUDE.md", "gradle.properties",
-              "src/main/kotlin/com/draculatheme/jetbrains/notifications/DraculaNotification.kt")
+              "src/main/kotlin/pandacub/games/pandracula/notifications/DraculaNotification.kt")
+# Where this fork keeps files under a different path than upstream, so the
+# plugin can be installed next to upstream's: {upstream's path: the fork's}.
+# Upstream's commits are moved to the fork's paths before merging, so every
+# path elsewhere in this script, and in what it reports, is the fork's.
+RENAMED_FILES = {THEME_DIR + theirs: THEME_DIR + ours for theirs, ours in (
+    ("Dracula.theme.json", "Pandracula.theme.json"),
+    ("Dracula.xml", "Pandracula.xml"),
+    ("DraculaColorful.theme.json", "PandraculaColorful.theme.json"),
+    ("DraculaColorful.xml", "PandraculaColorful.xml"),
+    ("DraculaAlucard.theme.json", "PandraculaAlucub.theme.json"),
+    ("DraculaAlucard.xml", "PandraculaAlucub.xml"),
+    ("IslandsDracula.theme.json", "IslandsPandracula.theme.json"),
+    ("IslandsDraculaColorful.theme.json", "IslandsPandraculaColorful.theme.json"),
+    ("IslandsDraculaAlucard.theme.json", "IslandsPandraculaAlucub.theme.json"))}
+# Whole directories, so a file upstream adds there arrives in the fork's too.
+RENAMED_DIRS = {"src/main/kotlin/com/draculatheme/jetbrains/": "src/main/kotlin/pandacub/games/pandracula/"}
 MISSING = object()
 
 
 def git(*args, check=True):
     return subprocess.run(["git", *args], check=check, text=True, capture_output=True)
+
+
+def moved(path, files, dirs):
+    if path in files:
+        return files[path]
+    for old, new in dirs.items():
+        if path.startswith(old):
+            return new + path[len(old):]
+    return path
+
+
+def fork_path(path):
+    """The fork's path for a file upstream keeps at `path`."""
+    return moved(path, RENAMED_FILES, RENAMED_DIRS)
+
+
+def upstream_path(path):
+    """Upstream's path for a file the fork keeps at `path`."""
+    return moved(path, {ours: theirs for theirs, ours in RENAMED_FILES.items()},
+                 {ours: theirs for theirs, ours in RENAMED_DIRS.items()})
+
+
+def in_fork_layout(rev):
+    """A parentless commit holding upstream's `rev` with its files at the fork's paths."""
+    entries = []
+    for entry in git("ls-tree", "-r", "-z", rev).stdout.split("\0"):
+        if entry:
+            meta, path = entry.split("\t", 1)
+            entries.append(f"{meta}\t{fork_path(path)}\0")
+    with tempfile.TemporaryDirectory() as tmp:
+        env = {**os.environ, "GIT_INDEX_FILE": os.path.join(tmp, "index")}
+        def run(*args, stdin=None):
+            return subprocess.run(["git", *args], check=True, text=True, capture_output=True,
+                                  input=stdin, env=env).stdout.strip()
+        run("update-index", "--add", "-z", "--index-info", stdin="".join(entries))
+        tree = run("write-tree")
+    return git("commit-tree", tree, "-m", f"{rev} at this fork's paths").stdout.strip()
 
 
 def leaves(node, prefix=()):
@@ -128,7 +182,9 @@ def themes_changed_by_both(base, ref):
 def upstream_edits_dropped(ref):
     """Files the fork keeps as its own that upstream changed since the last sync."""
     base = git("merge-base", "HEAD", ref).stdout.strip()
-    return git("diff", "--name-only", base, ref, "--", *AUTOMATION, *FORK_OWNED).stdout.split()
+    paths = [upstream_path(path) for path in AUTOMATION + FORK_OWNED]
+    return [fork_path(path) for path in
+            git("diff", "--name-only", "--no-renames", base, ref, "--", *paths).stdout.splitlines()]
 
 
 def sync(ref, notes=None):
@@ -137,23 +193,28 @@ def sync(ref, notes=None):
         raise RuntimeError("Sync requires a clean checkout")
     if git("merge-base", "--is-ancestor", ref, "HEAD", check=False).returncode == 0:
         return False
-    base = git("merge-base", "HEAD", ref).stdout.strip()
+    head = git("rev-parse", "HEAD").stdout.strip()
+    # Merged as trees rather than with `git merge`, because upstream's side has
+    # to be read at the fork's paths: git's own rename detection is a guess.
+    base, theirs = (in_fork_layout(rev) for rev in (git("merge-base", "HEAD", ref).stdout.strip(), ref))
     themes = {}
-    for path in themes_changed_by_both(base, ref):
+    for path in themes_changed_by_both(base, theirs):
         try:
             themes[path] = merge_theme(git("show", f"{base}:{path}").stdout, Path(path).read_text(),
-                                       git("show", f"{ref}:{path}").stdout)
+                                       git("show", f"{theirs}:{path}").stdout)
         except ValueError as error:
             raise RuntimeError(f"Theme is not valid JSON, merge it by hand: {path}: {error}")
     protected = [p for p in AUTOMATION + FORK_OWNED if Path(p).exists()]
-    result = git("merge", "--no-commit", "--no-ff", ref, check=False)
+    result = git("merge-tree", "--write-tree", "--name-only", "--no-messages",
+                 f"--merge-base={base}", "HEAD", theirs, check=False)
+    if result.returncode not in (0, 1):
+        raise RuntimeError(result.stderr or result.stdout)
+    tree, *conflicts = result.stdout.splitlines()
+    for path in conflicts:
+        if path not in protected and path not in themes:
+            raise RuntimeError(f"Manual merge required: {path}")
     try:
-        conflicts = git("diff", "--name-only", "--diff-filter=U").stdout.splitlines()
-        for path in conflicts:
-            if path not in protected and path not in themes:
-                raise RuntimeError(f"Manual merge required: {path}")
-        if result.returncode and not conflicts:
-            raise RuntimeError(result.stderr or result.stdout)
+        git("read-tree", "-u", "--reset", tree)
         for path in protected:
             git("restore", "--source=HEAD", "--staged", "--worktree", "--", path)
         # Written even where git merged the file cleanly, so the result never
@@ -161,9 +222,11 @@ def sync(ref, notes=None):
         for path, (text, _, _) in themes.items():
             Path(path).write_text(text)
             git("add", "--", path)
-        git("commit", "-m", "Merge upstream Dracula updates, preserving fork customizations")
+        commit = git("commit-tree", git("write-tree").stdout.strip(), "-p", head, "-p", ref, "-m",
+                     "Merge upstream Dracula updates, preserving fork customizations").stdout.strip()
+        git("reset", "--soft", commit)
     except Exception:
-        git("merge", "--abort", check=False)
+        git("reset", "--hard", head, check=False)
         raise
     if notes is not None:
         notes += review_notes(themes)

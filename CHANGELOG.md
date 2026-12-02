@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.3.0
+
+- pandracula can now be installed alongside the original Dracula Theme plugin, so you can keep both and switch between them
+- After updating, the IDE may switch back to its default theme: pick your Pandracula theme again once in Settings → Appearance
+
 ## 1.2.2
 
 - PandraculaKeys: Shift+Alt+Up and Shift+Alt+Down now extend a selection onto the lines above or below on Windows and Linux, so you can select and edit a column of text across several lines from the keyboard

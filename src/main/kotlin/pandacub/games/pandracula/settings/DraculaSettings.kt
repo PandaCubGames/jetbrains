@@ -1,4 +1,4 @@
-package com.draculatheme.jetbrains.settings
+package pandacub.games.pandracula.settings
 
 import com.intellij.openapi.application.ApplicationManager
 import com.intellij.openapi.components.PersistentStateComponent

@@ -1,6 +1,6 @@
-package com.draculatheme.jetbrains.notifications
+package pandacub.games.pandracula.notifications
 
-import com.draculatheme.jetbrains.DraculaMeta
+import pandacub.games.pandracula.DraculaMeta
 import com.intellij.ide.BrowserUtil
 import com.intellij.notification.Notification
 import com.intellij.notification.NotificationAction
@@ -52,7 +52,8 @@ object DraculaNotification {
         <div style="${Styles.CONTAINER}">
             <h4 style="${Styles.HEADING}">✨ What's New</h4>
             <ul style="margin: 0; padding-left: 18px;">
-                <li style="${Styles.LIST_ITEM}">⌨️ PandraculaKeys: Shift+Alt+Up and Shift+Alt+Down extend a selection across lines on Windows and Linux, so you can edit a column of text from the keyboard</li>
+                <li style="${Styles.LIST_ITEM}">🤝 pandracula can now be installed alongside the original Dracula Theme plugin, so you can keep both and switch between them</li>
+                <li style="${Styles.LIST_ITEM}">🎨 If the IDE switched back to its default theme after this update, pick your Pandracula theme again once in Settings → Appearance</li>
             </ul>
         </div>
     """.trimIndent()

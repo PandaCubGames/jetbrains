@@ -19,22 +19,24 @@ This is an IntelliJ Platform plugin named **pandracula** (plugin ID: `pandacub.g
 
 Three base variants and three "Islands" variants that wrap a JetBrains built-in parent theme:
 
-| Variant | Parent | Editor scheme |
+| Variant (theme file name) | Parent | Editor scheme |
 |---|---|---|
-| Dracula | — | `Dracula.xml` |
-| Dracula Colorful | — | `DraculaColorful.xml` |
-| Dracula Alucard | — | `DraculaAlucard.xml` |
-| Islands Dracula | Islands Dark | `Dracula.xml` (reused) |
-| Islands Dracula Colorful | Islands Dark | `DraculaColorful.xml` (reused) |
-| Islands Dracula Alucard | Islands **Light** | `DraculaAlucard.xml` (reused) |
+| Pandracula | — | `Pandracula.xml` |
+| PandraculaColorful | — | `PandraculaColorful.xml` |
+| PandraculaAlucub | — | `PandraculaAlucub.xml` |
+| IslandsPandracula | Islands Dark | `Pandracula.xml` (reused) |
+| IslandsPandraculaColorful | Islands Dark | `PandraculaColorful.xml` (reused) |
+| IslandsPandraculaAlucub | Islands **Light** | `PandraculaAlucub.xml` (reused) |
 
-Alucard is the light variant, so its Islands counterpart parents off Islands Light, not Islands Dark.
+Alucub is the light variant (upstream's Alucard), so its Islands counterpart parents off Islands Light, not Islands Dark.
+
+The theme files and the Kotlin package have this fork's own names, and the `themeProvider` IDs in `plugin.xml` are its own too, so the plugin can be installed next to upstream's Dracula Theme. Upstream keeps the themes as `Dracula*` / `IslandsDracula*` (with `Alucard` where the fork has `Alucub`) and its sources under `com/draculatheme/jetbrains/`; the sync script's `RENAMED_FILES` and `RENAMED_DIRS` hold that mapping and move upstream's changes to the fork's paths before merging. A file that gets a new name here needs an entry there.
 
 ### Theme file structure
 
 Each theme consists of two files in `src/main/resources/themes/`:
 
-- **`*.theme.json`** — UI theme: named color palette under `colors`, component overrides under `ui`, icon color palette under `icons`. Each declares its editor scheme via the `editorScheme` key. Islands variants add `"parentTheme": "Islands Dark"` and point `editorScheme` at the reused base XML (e.g. `IslandsDracula.theme.json` → `/themes/Dracula.xml`).
+- **`*.theme.json`** — UI theme: named color palette under `colors`, component overrides under `ui`, icon color palette under `icons`. Each declares its editor scheme via the `editorScheme` key. Islands variants add `"parentTheme": "Islands Dark"` and point `editorScheme` at the reused base XML (e.g. `IslandsPandracula.theme.json` → `/themes/Pandracula.xml`).
 - **`*.xml`** — Editor color scheme (syntax highlighting, gutter colors, etc.)
 
 Colors in `.theme.json` are first defined in the `colors` block as named tokens (e.g., `accentColor`), then referenced by name in `ui`. Hard-coded hex values are also allowed where the named palette doesn't apply.
@@ -50,7 +52,7 @@ The IDE takes the keymap name from the file name, so the file name and the `name
 
 ### Kotlin source
 
-All source lives in `src/main/kotlin/com/draculatheme/jetbrains/`:
+All source lives in `src/main/kotlin/pandacub/games/pandracula/` (class and file names are still upstream's `Dracula*`):
 
 - **`DraculaMeta.kt`** — exposes `currentVersion` read from the plugin descriptor; empty string if the lookup fails
 - **`settings/DraculaSettings.kt` + `DraculaState.kt`** — persistent app-level settings (currently stores the last-seen version to detect upgrades). `exchangeVersion` is the only writer and is atomic, because the caller runs once per open project

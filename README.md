@@ -34,6 +34,9 @@ notes for the PandaCub branding changes.
 Each Islands variant uses the same editor color scheme as its classic counterpart:
 `Pandracula`, `Pandracula Colorful`, or `Pandracula Alucub`.
 
+pandracula can be installed alongside the original Dracula Theme plugin: the two don't
+share any theme, so both sets show up in **Settings → Appearance**.
+
 All six themes use scheme-specific **JetBrains Mono**, size **19.2** at 100% IDE
 scale, line height **1.2**, and ligatures disabled, with no explicit fallback font.
 Font size follows the IDE's font scaling. Existing customized scheme copies can

@@ -4,7 +4,7 @@
 
 This is an IntelliJ Platform plugin named **pandracula** (plugin ID: `pandacub.games.pandacub-dracula`), a fork of [Dracula for JetBrains](https://github.com/dracula/jetbrains) built with Gradle. It provides 6 color theme variants and the **PandraculaKeys** keymap.
 
-- `src/main/kotlin/com/draculatheme/jetbrains/`: Kotlin plugin logic (startup activity, settings, notifications).
+- `src/main/kotlin/pandacub/games/pandracula/`: Kotlin plugin logic (startup activity, settings, notifications).
 - `src/main/resources/themes/`: Theme assets (`*.theme.json` UI themes, `*.xml` editor color schemes).
 - `src/main/resources/keymaps/`: The PandraculaKeys keymap (Windows/Linux and macOS).
 - `src/main/resources/META-INF/plugin.xml`: Plugin metadata and registration.
@@ -31,24 +31,24 @@ CI uses JDK 21 (`.github/workflows/build.yml`); match that locally when possible
 
 ### Theme variants
 
-Three base variants and three "Islands" variants that wrap a JetBrains built-in parent theme. Files keep upstream's Dracula names; the IDE shows the Pandracula names.
+Three base variants and three "Islands" variants that wrap a JetBrains built-in parent theme. The theme files and the Kotlin package have this fork's own names, and the `themeProvider` IDs in `plugin.xml` are its own too, so the plugin can be installed next to upstream's Dracula Theme. Upstream keeps the themes as `Dracula*` / `IslandsDracula*` (with `Alucard` where the fork has `Alucub`) and its sources under `com/draculatheme/jetbrains/`; the sync script's `RENAMED_FILES` and `RENAMED_DIRS` hold that mapping and move upstream's changes to the fork's paths before merging. A file that gets a new name here needs an entry there.
 
-| Variant (file) | Shown in the IDE as | Parent | Editor scheme |
+| Theme file (`.theme.json`) | Shown in the IDE as | Parent | Editor scheme |
 |---|---|---|---|
-| Dracula | Pandracula | — | `Dracula.xml` |
-| Dracula Colorful | Pandracula Colorful | — | `DraculaColorful.xml` |
-| Dracula Alucard | Pandracula Alucub | — | `DraculaAlucard.xml` |
-| Islands Dracula | Islands Pandracula | Islands Dark | `Dracula.xml` (reused) |
-| Islands Dracula Colorful | Islands Pandracula Colorful | Islands Dark | `DraculaColorful.xml` (reused) |
-| Islands Dracula Alucard | Islands Pandracula Alucub | Islands **Light** | `DraculaAlucard.xml` (reused) |
+| Pandracula | Pandracula | — | `Pandracula.xml` |
+| PandraculaColorful | Pandracula Colorful | — | `PandraculaColorful.xml` |
+| PandraculaAlucub | Pandracula Alucub | — | `PandraculaAlucub.xml` |
+| IslandsPandracula | Islands Pandracula | Islands Dark | `Pandracula.xml` (reused) |
+| IslandsPandraculaColorful | Islands Pandracula Colorful | Islands Dark | `PandraculaColorful.xml` (reused) |
+| IslandsPandraculaAlucub | Islands Pandracula Alucub | Islands **Light** | `PandraculaAlucub.xml` (reused) |
 
-Alucard is the light variant, so its Islands counterpart parents off Islands Light, not Islands Dark.
+Alucub is the light variant, so its Islands counterpart parents off Islands Light, not Islands Dark.
 
 ### Theme file structure
 
 Each theme consists of two files in `src/main/resources/themes/`:
 
-- **`*.theme.json`** — UI theme: named color palette under `colors`, component overrides under `ui`, icon color palette under `icons`. Each declares its editor scheme via the `editorScheme` key. Islands variants add a `parentTheme` key (`"Islands Dark"`, or `"Islands Light"` for Alucard) and point `editorScheme` at the reused base XML (e.g. `IslandsDracula.theme.json` → `/themes/Dracula.xml`).
+- **`*.theme.json`** — UI theme: named color palette under `colors`, component overrides under `ui`, icon color palette under `icons`. Each declares its editor scheme via the `editorScheme` key. Islands variants add a `parentTheme` key (`"Islands Dark"`, or `"Islands Light"` for Alucub) and point `editorScheme` at the reused base XML (e.g. `IslandsPandracula.theme.json` → `/themes/Pandracula.xml`).
 - **`*.xml`** — Editor color scheme (syntax highlighting, gutter colors, terminal colors, etc.)
 
 Colors in `.theme.json` are first defined in the `colors` block as named tokens (e.g., `accentColor`), then referenced by name in `ui`. Hard-coded hex values are also allowed where the named palette doesn't apply.
@@ -66,7 +66,7 @@ The IDE takes the keymap name from the file name, so the file name and the `name
 
 ### Kotlin source
 
-All source lives in `src/main/kotlin/com/draculatheme/jetbrains/`:
+All source lives in `src/main/kotlin/pandacub/games/pandracula/` (class and file names are still upstream's `Dracula*`):
 
 - **`DraculaMeta.kt`** — exposes `currentVersion` read from the plugin descriptor; empty string if the lookup fails
 - **`settings/DraculaSettings.kt` + `DraculaState.kt`** — persistent app-level settings (currently stores the last-seen version to detect upgrades). `exchangeVersion` is the only writer and is atomic, because the caller runs once per open project
@@ -75,8 +75,8 @@ All source lives in `src/main/kotlin/com/draculatheme/jetbrains/`:
 
 ## Coding Style
 
-- Kotlin: 4-space indentation, standard Kotlin conventions, keep package names under `com.draculatheme.jetbrains`.
-- Theme resources: keep variant naming aligned across files (example: `DraculaAlucard.theme.json` and `DraculaAlucard.xml`).
+- Kotlin: 4-space indentation, standard Kotlin conventions, keep package names under `pandacub.games.pandracula`.
+- Theme resources: keep variant naming aligned across files (example: `PandraculaAlucub.theme.json` and `PandraculaAlucub.xml`).
 - JSON/XML theme edits should stay consistent with existing key naming and formatting to reduce noisy diffs.
 - Keep changes focused: separate functional plugin logic updates from large palette/theme data edits where practical.
 

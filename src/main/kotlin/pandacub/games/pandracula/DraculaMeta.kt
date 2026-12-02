@@ -1,4 +1,4 @@
-package com.draculatheme.jetbrains
+package pandacub.games.pandracula
 
 import com.intellij.ide.plugins.cl.PluginAwareClassLoader
 

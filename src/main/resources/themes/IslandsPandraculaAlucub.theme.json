@@ -2,7 +2,7 @@
   "name": "Islands Pandracula Alucub",
   "dark": false,
   "author": "Zihan Ma",
-  "editorScheme": "/themes/DraculaAlucard.xml",
+  "editorScheme": "/themes/PandraculaAlucub.xml",
   "parentTheme": "Islands Light",
   "colors": {
     "accentColor": "#a3144d",
