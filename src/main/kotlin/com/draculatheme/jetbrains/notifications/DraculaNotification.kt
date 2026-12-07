@@ -52,7 +52,7 @@ object DraculaNotification {
         <div style="${Styles.CONTAINER}">
             <h4 style="${Styles.HEADING}">✨ What's New</h4>
             <ul style="margin: 0; padding-left: 18px;">
-                <li style="${Styles.LIST_ITEM}">⌨️ PandraculaKeys: Shift+Alt+Up and Shift+Alt+Down extend a selection across lines on Windows and Linux, so you can edit a column of text from the keyboard</li>
+                <li style="${Styles.LIST_ITEM}">🎨 The editor keeps its Pandracula colors after an update, instead of sometimes turning plain grey while the rest of the window stays Pandracula</li>
             </ul>
         </div>
     """.trimIndent()

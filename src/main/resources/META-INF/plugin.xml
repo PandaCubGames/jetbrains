@@ -17,4 +17,8 @@
         <bundledKeymap file="PandraculaKeys.xml"/>
         <bundledKeymap file="PandraculaKeys OSX.xml"/>
     </extensions>
+    <applicationListeners>
+        <listener class="com.draculatheme.jetbrains.theme.DraculaPluginListener"
+                  topic="com.intellij.ide.plugins.DynamicPluginListener"/>
+    </applicationListeners>
 </idea-plugin>
