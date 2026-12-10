@@ -53,7 +53,7 @@ Each theme consists of two files in `src/main/resources/themes/`:
 
 Colors in `.theme.json` are first defined in the `colors` block as named tokens (e.g., `accentColor`), then referenced by name in `ui`. Hard-coded hex values are also allowed where the named palette doesn't apply.
 
-Islands variants share editor scheme XML with their base counterparts only through the `editorScheme` key; there is no runtime listener performing the mapping.
+Islands variants share editor scheme XML with their base counterparts only through the `editorScheme` key; no runtime code maps themes to schemes (the scheme guard only restores the scheme a theme already declares).
 
 ### Keymaps
 
@@ -72,6 +72,7 @@ All source lives in `src/main/kotlin/com/draculatheme/jetbrains/`:
 - **`settings/DraculaSettings.kt` + `DraculaState.kt`** — persistent app-level settings (currently stores the last-seen version to detect upgrades). `exchangeVersion` is the only writer and is atomic, because the caller runs once per open project
 - **`activities/DraculaStartupActivity.kt`** — runs on project open; compares stored version to current, fires install or upgrade notification
 - **`notifications/DraculaNotification.kt`** — renders styled HTML notifications for first install and version upgrades
+- **`theme/DraculaSchemeGuard.kt` + `DraculaPluginListener.kt`** — after the plugin is installed or updated (no-restart load, or the upgrade path of the startup activity), switches the editor back to the active Pandracula theme's scheme if the IDE left it on a stock fallback (Darcula, Default, or the default themes' schemes). A no-restart update makes the IDE remember Darcula for our theme while our schemes are unloaded; other schemes are treated as the user's choice and left alone
 - **`fontscaling/`** — Smart Font Scaling, an opt-in feature (off by default) under Settings → Appearance & Behavior → Appearance → Pandracula:
   - `FontSizeCalculator.kt` — the pure function `calculateFontSize` (reference size × reference scale ÷ display scale, clamped)
   - `SmartFontScalingService.kt` — sets the size on each open code editor as a per-editor override (the mechanism Ctrl+wheel zoom uses), so the color scheme and the user's font settings are never written and disabling restores them. It only manages editors whose size is the IDE default or the size it set itself; re-applies on editor creation, scheme/UI settings changes, and when an editor's monitor or the desktop scaling changes. Display scale is the scale the runtime draws with on that monitor (`JBUIScale.sysScale`), not the desktop's setting: on X11 the runtime only scales by whole numbers, so a desktop at 125% is drawn at 1.0 and gets the 100% size

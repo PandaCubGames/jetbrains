@@ -3,6 +3,7 @@ package com.draculatheme.jetbrains.activities
 import com.draculatheme.jetbrains.DraculaMeta
 import com.draculatheme.jetbrains.notifications.DraculaNotification
 import com.draculatheme.jetbrains.settings.DraculaSettings
+import com.draculatheme.jetbrains.theme.DraculaSchemeGuard
 import com.intellij.openapi.project.DumbAware
 import com.intellij.openapi.project.Project
 import com.intellij.openapi.startup.ProjectActivity
@@ -21,6 +22,9 @@ class DraculaStartupActivity : ProjectActivity, DumbAware {
         if (previousVersion.isEmpty()) {
             DraculaNotification.notifyFirstlyDownloaded(project)
         } else {
+            // Covers updates applied by a restart, and users already left on the wrong scheme
+            // by an earlier no-restart update. The restart-free case is DraculaPluginListener.
+            DraculaSchemeGuard.scheduleRestore()
             DraculaNotification.notifyReleaseNote(project)
         }
     }

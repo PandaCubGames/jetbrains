@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.2.3
+
+- New optional Smart Font Scaling: Pandracula can pick the editor font size for each display's scaling, so code looks the same size on every monitor and computer. It's off by default; turn it on under Settings → Appearance & Behavior → Appearance → Pandracula. Your own font settings aren't changed and come back when you turn it off
+- After Pandracula updates, the editor keeps its Pandracula colors instead of sometimes switching to the IDE's plain grey scheme while the rest of the window stays Pandracula. If an earlier update already did this to you, this update puts your colors back
+
 ## 1.2.2
 
 - PandraculaKeys: Shift+Alt+Up and Shift+Alt+Down now extend a selection onto the lines above or below on Windows and Linux, so you can select and edit a column of text across several lines from the keyboard
