@@ -52,6 +52,7 @@ object DraculaNotification {
         <div style="${Styles.CONTAINER}">
             <h4 style="${Styles.HEADING}">✨ What's New</h4>
             <ul style="margin: 0; padding-left: 18px;">
+                <li style="${Styles.LIST_ITEM}">🔠 New optional Smart Font Scaling keeps code the same size on every display. Turn it on under Settings → Appearance → Pandracula</li>
                 <li style="${Styles.LIST_ITEM}">🎨 The editor keeps its Pandracula colors after an update, instead of sometimes turning plain grey while the rest of the window stays Pandracula</li>
             </ul>
         </div>
